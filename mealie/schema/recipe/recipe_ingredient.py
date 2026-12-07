@@ -527,6 +527,17 @@ class IngredientRequest(MealieModel):
     ingredient: str
 
 
+# Bramka api dla 1 składnika - użytkownik wysłał jeden pusty składnik, więc chcemy go od razu odrzucić
+# jeśli ktoś wyśle do api "" albo "    ", to value.strip() jest puste -> rzucamy błąd walidacji
+# @field_validator - automatyczne sprawdzenie zanim kod endpointu wgl wystartuje
+    @field_validator("ingredient")
+    @classmethod
+    def validate_ingredient_not_empty(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("ingredient must not be empty or whitespace")
+        return value
+
+
 class MergeFood(MealieModel):
     from_food: UUID4
     to_food: UUID4
