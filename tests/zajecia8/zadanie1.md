@@ -19,20 +19,22 @@ W Mealie działa **parser składników** — mechanizm, który zamienia tekst wp
 Gdy do parsera `brute` trafił **pusty tekst (`""`)** albo **same spacje (`"   "`)**, aplikacja nie odrzucała go normalnym komunikatem o błędzie danych (**HTTP 422**), tylko **wywalała się awarią serwera (HTTP 500)** z wyjątkiem `IndexError`.
 
 Dlaczego tak się działo?
-1. **Brak sprawdzania danych na wejściu:** model `IngredientRequest` (odpowiedzialny za przyjmowanie pojedynczego składnika w API) sprawdzał tylko, czy pole `ingredient` jest napisem, ale pozwalał na napis całkowicie pusty.
-2. **Brak zabezpieczenia w samym parserze:** funkcja `parse()` dzieliła tekst na słowa (`tokens = ing_str.split()`). Dla pustego tekstu lista słów była pusta (`[]`), a kod w kolejnej linijce próbował pobrać pierwszy element `tokens[0]`. Ponieważ lista była pusta, Python rzucał `IndexError` (próba odczytu elementu spoza zakresu).
-3. **Ten sam błąd w funkcji pomocniczej `parse_amount()`:** funkcja wyciągająca liczbę z początku tekstu próbowała odczytać pierwszą literę `ing_str[0]` bez sprawdzenia, czy napis ma chociaż jeden znak — dla `""` również kończyło się to `IndexError`.
+1. **Przyjmowanie pojedynczego składnika w API (`POST /api/parser/ingredient`):** model `IngredientRequest` sprawdzał tylko, czy pole `ingredient` jest tekstem, ale pozwalał na tekst całkowicie pusty (`""` albo `"   "`), przez co przepuszczał błędne dane dalej do parsera.
+2. **Przetwarzanie listy składników w samym parserze (`POST /api/parser/ingredients` → funkcja `parse()`):** gdy użytkownik wysyłał całą listę składników (np. z jedną pustą linijką w środku), każda linijka trafiała po kolei do funkcji `parse()`. Funkcja dzieliła linijkę na słowa (`tokens = ing_str.split()`). Dla pustej linijki lista słów była pusta (`[]`), a kod w kolejnej linijce próbował pobrać pierwsze słowo (`tokens[0]`). Ponieważ nie było tam żadnego słowa, Python rzucał `IndexError` i przerywał parsowanie całej listy błędem `HTTP 500`.
+3. **Bezpośrednie wywołanie funkcji pomocniczej `parse_amount()` (przypadek `B-05` z testów jednostkowych):** funkcja wyciągająca liczbę z początku tekstu próbowała odczytać pierwszą literę (`ing_str[0]`) bez sprawdzenia, czy napis ma chociaż jeden znak — dla pustego tekstu `""` również kończyło się to `IndexError`.
 
-### Jak wykryliśmy ten problem (KM1)
-Ten sam błąd pojawił się w trzech miejscach naszych wcześniejszych testów z **KM1**:
+### Jak wykryliśmy ten problem (KM1 i analiza przyczyny)
+Błąd został wykryty w **KM1** w trzech kolejnych etapach testowania:
 - **Testy jednostkowe czarnoskrzynkowe** ([`tests/black_box/basia.md`](../black_box/basia.md)): przypadek **`B-05`** (`parse_amount("")`) zakończył się błędem `IndexError`.
 - **Ręczne testy integracyjne** ([`tests/integracja/basia.md`](../integracja/basia.md)): przypadek **`1b-krok2`**, opisany jako błąd **`BR-01`** (`POST /api/parser/ingredient` z pustym tekstem `""` zwrócił `HTTP 500`).
-- **Automatyczne testy integracyjne** ([`tests/integracja/automatyzacja/test_integracja_automatyczna.py`](../integracja/automatyzacja/test_integracja_automatyczna.py)): test `test_1b_krok2_pusty_tekst_zwraca_blad_walidacji` kończył się statusem `XFAIL` (znany błąd `BR-01`).
+- **Automatyczne testy integracyjne** ([`tests/integracja/automatyzacja/test_integracja_automatyczna.py`](../integracja/automatyzacja/test_integracja_automatyczna.py)): automatyczna wersja tego samego przypadku `1b-krok2` (`test_1b_krok2_pusty_tekst_zwraca_blad_walidacji`) kończyła się statusem `XFAIL` (znany błąd `BR-01`).
+
+Podczas analizy kodu pod naprawę `BR-01` okazało się dodatkowo, że ta sama przyczyna w `parse()` (odczyt `tokens[0]` z pustej listy) wywala błędem `HTTP 500` również endpoint do parsowania **całej listy składników** (`POST /api/parser/ingredients`), gdy w liście znajduje się choć jedna pusta linijka. Potwierdziliśmy to dodatkowym testem przed wprowadzeniem poprawki.
 
 ### Wpływ na użytkownika i system
-- Przy wysłaniu pustego pola do `POST /api/parser/ingredient` użytkownik zamiast informacji, że wpis jest pusty (`422`), dostawał ogólny błąd serwera (`500`).
-- Przy wklejaniu całej listy składników (`POST /api/parser/ingredients`), np. skopiowanej ze strony z przepisem, **jedna przypadkowa pusta linijka** przerywała działanie całego żądania błędem `500` — użytkownik tracił sparsowanie wszystkich poprawnych składników z tej listy.
-- Błędne dane od użytkownika generowały po stronie serwera nieobsłużone wyjątki krytyczne (`5xx`).
+- **Na użytkownika (pojedynczy składnik):** przy wysłaniu pustego pola do `POST /api/parser/ingredient` zamiast informacji, że wpis jest pusty (`422`), użytkownik dostawał ogólny błąd serwera (`500`).
+- **Na użytkownika (lista składników):** przy wklejaniu całej listy do `POST /api/parser/ingredients`, np. skopiowanej ze strony z przepisem, **jedna przypadkowa pusta linijka** przerywała działanie całego żądania błędem `500` — użytkownik tracił sparsowanie wszystkich poprawnych składników z tej listy.
+- **Na system (niezawodność kodu):** błędne dane od użytkownika generowały po stronie serwera nieobsłużone wyjątki krytyczne (`5xx`), a sama funkcja pomocnicza `parse_amount("")` nie była odporna na pusty napis (rzucała `IndexError` dla każdego fragmentu systemu lub testu, który wywołał ją bezpośrednio).
 
 ### Dowód stanu przed poprawą
 Wynik uruchomienia naszych testów z [`test_br01_fix.py`](test_br01_fix.py) na gałęzi `mealie-next` (commit `05f0ce042`), **przed** zmianami w kodzie — wszystkie 5 testów nie przeszło:

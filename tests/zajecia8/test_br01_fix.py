@@ -85,10 +85,12 @@ def test_parser_ingredients_nie_wywala_500_dla_pustej_linii(
     wyniki = r.json()
     assert len(wyniki) == 4
 
-    # Poprawne składniki zostały rozpoznane
+    # Poprawne składniki zostały rozpoznane (ilość, jednostka i produkt)
     assert wyniki[0]["ingredient"]["quantity"] == pytest.approx(2.0)
+    assert wyniki[0]["ingredient"]["unit"]["name"] == "cups"
     assert wyniki[0]["ingredient"]["food"]["name"] == "flour"
     assert wyniki[3]["ingredient"]["quantity"] == pytest.approx(1.0)
+    assert wyniki[3]["ingredient"]["unit"]["name"] == "tsp"
     assert wyniki[3]["ingredient"]["food"]["name"] == "salt"
 
     # Puste linie zwróciły bezpieczny pusty wynik (quantity == 0) bez awarii
