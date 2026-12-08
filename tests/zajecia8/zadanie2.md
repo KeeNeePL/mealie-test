@@ -166,56 +166,96 @@ Formater zgłasza tylko, że nowe komentarze w `recipe_ingredient.py` i `process
 
 ## 4. Mierzalne kryteria oceny jakości
 
-| # | Kryterium jakości | Sposób sprawdzenia | Wynik oczekiwany | Wynik rzeczywisty | Status |
-|---|---|---|---|---|---|
-| K1 | Walidacja pustego tekstu w `POST /api/parser/ingredient` | `pytest tests/zajecia8/test_br01_fix.py -k test_parser_ingredient` (3 przypadki: `""`, `"   "`, `"\t\n"`) | 3/3 odpowiedzi `HTTP 422`, 0 błędów `500` | 3/3 odpowiedzi `HTTP 422` z komunikatem `ingredient must not be empty or whitespace`, 0 × `500` (filtr `-k test_parser_ingredient` wybiera też test listy, więc pytest pokazuje `4 passed, 1 deselected`) | **PASS** |
-| K2 | Brak błędu `500` przy pustych linijkach w `POST /api/parser/ingredients` | `pytest tests/zajecia8/test_br01_fix.py -k test_parser_ingredients` | `HTTP 200`, 4 elementy w odpowiedzi, poprawne rozpoznanie mąki i soli | `1 passed, 4 deselected`: `HTTP 200`, 4 elementy, `flour` = 2.0, `salt` = 1.0, puste linie dają ilość `0` | **PASS** |
-| K3 | Bezpieczna obsługa `parse_amount("")` (przypadek `B-05`) | `pytest tests/black_box/test_basia.py -k B-05` | `1/1 PASSED`, zwrot `(0.0, "", "")` bez `IndexError` | `1 passed, 14 deselected`: zwrot `(0.0, "", "")`, brak `IndexError` | **PASS** |
-| K4 | Brak regresji w parserze `brute` i integracji z bazą | `pytest tests/unit_tests/services_tests/ingredient_parser/test_brute_parser.py` + `tests/integracja/automatyzacja` (`1a`, `1b-krok1`) | 46/46 `PASSED` w `test_brute_parser.py` oraz 3/3 `PASSED` w integracji parsera | `46 passed` w `test_brute_parser.py` oraz `3 passed, 4 deselected` (`1a-krok1`, `1a-krok2`, `1b-krok1`) | **PASS** |
+Kryteria odnoszą się do charakterystyk jakości z modelu **ISO/IEC 25010**. Każde ma miarę (wzór), próg oraz wartość zmierzoną przed poprawką i po niej. Kryteria mierzą jakość **całej funkcji parsowania składników przez API**, a nie tylko to, czy poprawka zadziałała. Dlatego obejmują też domyślny parser `nlp`, a wartości dla `brute` (zakres poprawki) są podane osobno.
 
-**Wynik: 4/4 kryteria spełnione.**
+| # | Charakterystyka jakości (ISO/IEC 25010) | Miara | Próg | Przed | Po | Status |
+|---|---|---|---|---|---|---|
+| K1 | Niezawodność: tolerancja błędów (odporność na nieprawidłowe dane) | X = A / B, gdzie A to scenariusze z pustym lub białym wejściem obsłużone bez awarii (odpowiedź 2xx/4xx, bez nieobsłużonego wyjątku), a B to wszystkie takie scenariusze | 100% | `brute` 0/5, `nlp` 0/4, razem **0/9 (0%)** | `brute` 5/5, `nlp` 2/4, razem **7/9 (78%)** | **FAIL** (`brute`: 100%) |
+| K2 | Przydatność funkcjonalna: poprawność funkcjonalna (brak utraty danych) | X = A / B, gdzie A to poprawne składniki rozpoznane z list zawierających puste linie, a B to wszystkie poprawne składniki w tych listach | 100% | `brute` 0/2, `nlp` 0/2, razem **0/4 (0%)** | `brute` 2/2, `nlp` 0/2, razem **2/4 (50%)** | **FAIL** (`brute`: 100%) |
+| K3 | Utrzymywalność: modyfikowalność (zmiana bez wprowadzania nowych defektów) | N = liczba testów, które przechodziły przed zmianą, a nie przechodzą po niej | 0 | przechodzi 217 testów | 217/217 nadal przechodzi, **N = 0** | **PASS** |
+| K4 | Utrzymywalność: zgodność ze standardem kodowania projektu (Ruff) | N = liczba zmienionych plików aplikacji z naruszeniem `ruff check` lub `ruff format --check` | 0 | **0/2** | **2/2** (`ruff check`: 0, `ruff format`: 2) | **FAIL** |
+
+### Jak mierzono
+- **K1:** 9 scenariuszy.
+  - `brute` (5 scenariuszy): przypadki z `test_br01_fix.py`, czyli `parse_amount("")`, `POST /api/parser/ingredient` z `""`, `"   "` i `"\t\n"` oraz `POST /api/parser/ingredients` z listą `["2 cups flour", "", "   ", "1 tsp salt"]`. Wyniki są w punkcie 1c.
+  - `nlp` (4 scenariusze): `POST /api/parser/ingredient` z `""` i `"   "` oraz `POST /api/parser/ingredients` z `["2 cups flour", ""]` i `["2 cups flour", "   "]`. Test pomiarowy i wyniki są w załączniku.
+  - Parser `openai` został pominięty. W środowisku testowym nie ma klucza API, więc zwraca 500 nawet dla `"2 cups flour"`, a pomiar nie odróżniłby błędu pustych danych od braku konfiguracji. Po poprawce pusty tekst wysłany na `POST /api/parser/ingredient` z `openai` daje 422, bo walidator działa przed parserem.
+- **K2:** te same listy co w K1. Lista dla `brute` zawiera 2 poprawne składniki (mąka, sól), a każda z dwóch list dla `nlp` po 1 (mąka). Składnik liczy się jako rozpoznany, gdy odpowiedź ma kod 200 i poprawną nazwę produktu. Dla `brute` sprawdzana jest też ilość: flour = 2.0, salt = 1.0. Przed poprawką oba żądania kończyły się kodem 500, więc żaden składnik nie wracał do użytkownika.
+- **K3:** 217 testów, które przechodziły przed poprawką:
+  - 202 z szerszego zestawu Mealie, w tym 46/46 testów parsera `brute` (punkt 3c),
+  - 10 z `test_basia.py` (`B-06..B-15`),
+  - 5 z `test_integracja_automatyczna.py` (`1a-krok1`, `1a-krok2`, `1b-krok1`, `2a`, `2b`).
+
+  Po poprawce przechodzą wszystkie. Dodatkowo zaczęły przechodzić `B-05`, `1b-krok2` i 5 nowych testów z `test_br01_fix.py`.
+- **K4:** `ruff check` i `ruff format --check` na dwóch plikach aplikacji zmienionych w poprawce (`recipe_ingredient.py` i `process.py`), w wersji z commita `05f0ce042` oraz z gałęzi poprawki. Przyczyną wyniku FAIL są trzy nowe komentarze bez wcięcia (punkt 3d). Naprawa to jedno wywołanie `task py:format`.
+
+### Wynik
+
+| Zakres | Spełnione kryteria |
+|---|---|
+| Zakres poprawki (parser `brute`) | **3/4**: K1, K2 i K3; K4 nie (formatowanie) |
+| Cała funkcja parsowania składników przez API (`brute` i `nlp`) | **1/4**: K3 |
+
+Jakość wyraźnie się poprawiła (K1: z 0% na 78%, K2: z 0% na 50%, bez regresji). Dla całej funkcji progi nie zostały jednak osiągnięte, bo domyślny parser `nlp` nadal nie obsługuje pustych linii w liście składników.
 
 ---
 
 ## 5. Końcowa ocena jakości, pozostałe ryzyka i ograniczenia
 
 ### Ocena jakości
-Badany fragment, czyli obsługa pustego i białego tekstu w parserze `brute`, działa teraz poprawnie i spełnia **4/4 kryteria**. Pusty tekst wysłany na `POST /api/parser/ingredient` kończy się czytelnym błędem walidacji `422` zamiast awarii `500`. Dodatkowo sprawdziłem, że dzieje się tak dla wszystkich trzech parserów (`brute`, `nlp`, `openai`), bo walidator działa przed wyborem parsera. Pusta linijka w liście składników nie przerywa już parsowania całej listy w parserze `brute`. Testy, które wcześniej wykryły błąd (`B-05`, `1b-krok2`), przechodzą. Nie wykryto regresji: 46/46 oryginalnych testów `brute`, wszystkie wcześniej działające testy z KM1 i 202 testy z szerszego zestawu Mealie dają ten sam wynik co przed poprawką.
+Poprawka wyraźnie podniosła jakość obsługi pustych i białych danych i nie wprowadziła regresji, ale nie usunęła problemu z całej aplikacji.
+
+**W zakresie poprawki (parser `brute`) spełnione są 3/4 kryteria:**
+- każdy scenariusz z pustym wejściem jest obsługiwany bez awarii (K1: 5/5),
+- pusta linia nie powoduje utraty pozostałych składników (K2: 2/2),
+- żaden z 217 wcześniej przechodzących testów nie przestał przechodzić (K3).
+
+Testy, które wcześniej wykryły błąd (`B-05` i `1b-krok2`), teraz przechodzą. Pusty tekst wysłany na `POST /api/parser/ingredient` jest odrzucany kodem `422` dla każdego parsera, bo walidator działa przed wyborem parsera.
+
+**Dla całej funkcji parsowania spełnione jest tylko 1/4 kryteriów.** Odporność na puste dane wzrosła z 0% do 78% (K1), a odsetek odzyskanych składników z 0% do 50% (K2). Domyślny parser `nlp` nadal jednak zwraca `500` dla listy z pustą linią.
+
+Kryterium K4 nie jest spełnione z powodu formatowania nowych komentarzy. To usterka kosmetyczna, łatwa do poprawienia.
 
 ### Pozostałe ryzyka i ograniczenia
 - **Ten sam błąd nadal występuje w domyślnym parserze `nlp` (potwierdzone dodatkowym testem).** `POST /api/parser/ingredients` z `"parser": "nlp"` i listą `["2 cups flour", ""]` lub `["2 cups flour", "   "]` nadal zwraca **`HTTP 500`**, a ta sama lista bez pustej linii zwraca `200`. Przyczyną jest `IndexError: index 0 is out of bounds for axis 0 with size 0` w bibliotece `ingredient-parser-nlp` 2.8.0 (`parse_ingredient("")`). Poprawka w `process.py` chroni tylko parser `brute`, a `nlp` jest **domyślnym** parserem w `IngredientsRequest`, więc to ryzyko dotyczy większości użytkowników. Proponowana dalsza poprawka: pomijać lub zwracać pusty wynik dla pustych linii w `NLPParser.parse_one` albo wspólnie dla wszystkich parserów przed wywołaniem parsera.
-- Parser `openai` nie był testowany na pustych liniach w `POST /api/parser/ingredients`, bo wymaga klucza API i zewnętrznej usługi.
+- Parser `openai` nie został zmierzony. W środowisku testowym nie ma klucza API, więc parser zwraca `500` dla każdego składnika, także dla `"2 cups flour"`. Nie wiadomo więc, jak zachowuje się przy pustych liniach w `POST /api/parser/ingredients`.
 - W `test_basia.py` przypadki `B-01..B-04` nadal nie przechodzą (funkcja wewnętrzna `parse_amount` oczekuje jednego słowa, nie całego zdania). Nie jest to skutek poprawki.
 - Osobny znany błąd z KM1, **BR-02** (zapis pozycji listy zakupów z nieistniejącą jednostką), nadal nie jest rozwiązany (`XFAIL`).
 - Testy uruchamiano na lokalnej, tymczasowej bazie SQLite, bez PostgreSQL i bez testów w przeglądarce (frontend Nuxt nie był sprawdzany).
-- Środowisko: zamiast pakietu `python-ldap` użyto atrapy modułu (punkt 0), a 4 testy `test_recipe_crud.py` nie przechodzą na Windowsie z powodu kodowania `cp1250` niezależnie od poprawki. Nowe komentarze w kodzie poprawki nie przechodzą `ruff format --check` (punkt 3d).
+- Środowisko: zamiast pakietu `python-ldap` użyto atrapy modułu (punkt 0), a 4 testy `test_recipe_crud.py` nie przechodzą na Windowsie z powodu kodowania `cp1250` niezależnie od poprawki. Nowe komentarze w kodzie poprawki nie przechodzą `ruff format --check` (punkt 3d, kryterium K4).
 
 ---
 
-## Załącznik: dodatkowy test parsera `nlp` (punkt 5)
+## Załącznik: test pomiarowy parsera `nlp` (kryteria K1 i K2)
 
-Uruchomiony jednorazowo, poza repozytorium, z fikstur `tests/conftest.py`:
+Test uruchomiono poza repozytorium, z użyciem fikstur `tests/conftest.py`, na obu wersjach kodu (sposób jak w punkcie 0). `klient` to `TestClient(app, raise_server_exceptions=False)`, tak samo jak w `test_br01_fix.py`.
 
 ```python
-@pytest.mark.parametrize(
-    "lista",
-    [
-        pytest.param(["2 cups flour", "1 tsp salt"], id="bez-pustych"),
-        pytest.param(["2 cups flour", ""], id="pusty-string"),
-        pytest.param(["2 cups flour", "   "], id="same-spacje"),
-    ],
-)
-def test_nlp_list(klient, unique_user_fn_scoped, lista):
+@pytest.mark.parametrize("tekst", ["", "   "])
+def test_single_nlp(klient, unique_user_fn_scoped, tekst):
+    r = klient.post(
+        api_routes.parser_ingredient,
+        json={"parser": "nlp", "ingredient": tekst},
+        headers=unique_user_fn_scoped.token,
+    )
+    print(f"single nlp {tekst!r} -> {r.status_code}")
+
+
+@pytest.mark.parametrize("lista", [["2 cups flour", ""], ["2 cups flour", "   "]])
+def test_list_nlp(klient, unique_user_fn_scoped, lista):
     r = klient.post(
         api_routes.parser_ingredients,
         json={"parser": "nlp", "ingredients": lista},
         headers=unique_user_fn_scoped.token,
     )
-    assert r.status_code == 200
+    print(f"list nlp {lista!r} -> {r.status_code}")
 ```
 
-```text
-NLP ['2 cups flour', '1 tsp salt'] -> 200   PASSED
-NLP ['2 cups flour', '']           -> 500   FAILED
-NLP ['2 cups flour', '   ']        -> 500   FAILED
-```
+| Scenariusz (parser `nlp`) | Przed | Po |
+|---|---|---|
+| `POST /api/parser/ingredient` z `""` | 500 | 422 |
+| `POST /api/parser/ingredient` z `"   "` | 500 | 422 |
+| `POST /api/parser/ingredients` z `["2 cups flour", ""]` | 500 | 500 |
+| `POST /api/parser/ingredients` z `["2 cups flour", "   "]` | 500 | 500 |
+
+**Kontrola:** ta sama lista bez pustej linii (`["2 cups flour", "1 tsp salt"]`) zwraca `200`. Kod `500` wynika więc z pustej linii, a nie z tego, że parser `nlp` w ogóle nie działa. Przyczyną jest `IndexError` w bibliotece `ingredient-parser-nlp` 2.8.0 dla `parse_ingredient("")` i `parse_ingredient("   ")`.
