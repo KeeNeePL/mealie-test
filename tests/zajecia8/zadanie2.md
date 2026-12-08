@@ -166,28 +166,90 @@ Formater zgłasza tylko, że nowe komentarze w `recipe_ingredient.py` i `process
 
 ## 4. Mierzalne kryteria oceny jakości
 
-Kryteria odnoszą się do charakterystyk jakości z modelu **ISO/IEC 25010**. Każde ma miarę (wzór), próg oraz wartość zmierzoną przed poprawką i po niej. Kryteria mierzą jakość **całej funkcji parsowania składników przez API**, a nie tylko to, czy poprawka zadziałała. Dlatego obejmują też domyślny parser `nlp`, a wartości dla `brute` (zakres poprawki) są podane osobno.
+Kryteria odnoszą się do charakterystyk jakości z modelu **ISO/IEC 25010**. Mierzą jakość **całej funkcji parsowania składników przez API**, a nie tylko to, czy poprawka zadziałała. Dlatego obejmują też domyślny parser `nlp`, a wyniki dla `brute` (zakres poprawki) są podane osobno.
 
-| # | Charakterystyka jakości (ISO/IEC 25010) | Miara | Próg | Przed | Po | Status |
-|---|---|---|---|---|---|---|
-| K1 | Niezawodność: tolerancja błędów (odporność na nieprawidłowe dane) | X = A / B, gdzie A to scenariusze z pustym lub białym wejściem obsłużone bez awarii (odpowiedź 2xx/4xx, bez nieobsłużonego wyjątku), a B to wszystkie takie scenariusze | 100% | `brute` 0/5, `nlp` 0/4, razem **0/9 (0%)** | `brute` 5/5, `nlp` 2/4, razem **7/9 (78%)** | **FAIL** (`brute`: 100%) |
-| K2 | Przydatność funkcjonalna: poprawność funkcjonalna (brak utraty danych) | X = A / B, gdzie A to poprawne składniki rozpoznane z list zawierających puste linie, a B to wszystkie poprawne składniki w tych listach | 100% | `brute` 0/2, `nlp` 0/2, razem **0/4 (0%)** | `brute` 2/2, `nlp` 0/2, razem **2/4 (50%)** | **FAIL** (`brute`: 100%) |
-| K3 | Utrzymywalność: modyfikowalność (zmiana bez wprowadzania nowych defektów) | N = liczba testów, które przechodziły przed zmianą, a nie przechodzą po niej | 0 | przechodzi 217 testów | 217/217 nadal przechodzi, **N = 0** | **PASS** |
-| K4 | Utrzymywalność: zgodność ze standardem kodowania projektu (Ruff) | N = liczba zmienionych plików aplikacji z naruszeniem `ruff check` lub `ruff format --check` | 0 | **0/2** | **2/2** (`ruff check`: 0, `ruff format`: 2) | **FAIL** |
+### Podsumowanie
 
-### Jak mierzono
-- **K1:** 9 scenariuszy.
-  - `brute` (5 scenariuszy): przypadki z `test_br01_fix.py`, czyli `parse_amount("")`, `POST /api/parser/ingredient` z `""`, `"   "` i `"\t\n"` oraz `POST /api/parser/ingredients` z listą `["2 cups flour", "", "   ", "1 tsp salt"]`. Wyniki są w punkcie 1c.
-  - `nlp` (4 scenariusze): `POST /api/parser/ingredient` z `""` i `"   "` oraz `POST /api/parser/ingredients` z `["2 cups flour", ""]` i `["2 cups flour", "   "]`. Test pomiarowy i wyniki są w załączniku.
-  - Parser `openai` został pominięty. W środowisku testowym nie ma klucza API, więc zwraca 500 nawet dla `"2 cups flour"`, a pomiar nie odróżniłby błędu pustych danych od braku konfiguracji. Po poprawce pusty tekst wysłany na `POST /api/parser/ingredient` z `openai` daje 422, bo walidator działa przed parserem.
-- **K2:** te same listy co w K1. Lista dla `brute` zawiera 2 poprawne składniki (mąka, sól), a każda z dwóch list dla `nlp` po 1 (mąka). Składnik liczy się jako rozpoznany, gdy odpowiedź ma kod 200 i poprawną nazwę produktu. Dla `brute` sprawdzana jest też ilość: flour = 2.0, salt = 1.0. Przed poprawką oba żądania kończyły się kodem 500, więc żaden składnik nie wracał do użytkownika.
-- **K3:** 217 testów, które przechodziły przed poprawką:
-  - 202 z szerszego zestawu Mealie, w tym 46/46 testów parsera `brute` (punkt 3c),
-  - 10 z `test_basia.py` (`B-06..B-15`),
-  - 5 z `test_integracja_automatyczna.py` (`1a-krok1`, `1a-krok2`, `1b-krok1`, `2a`, `2b`).
+| # | Kryterium | Próg | Przed | Po | Status |
+|---|---|---|---|---|---|
+| K1 | Tolerancja błędów | 100% | 0% | 78% | **FAIL** |
+| K2 | Brak utraty danych | 100% | 0% | 50% | **FAIL** |
+| K3 | Brak regresji | 0 testów | — | 0 testów | **PASS** |
+| K4 | Zgodność ze standardem kodu | 0 plików | 0 plików | 2 pliki | **FAIL** |
 
-  Po poprawce przechodzą wszystkie. Dodatkowo zaczęły przechodzić `B-05`, `1b-krok2` i 5 nowych testów z `test_br01_fix.py`.
-- **K4:** `ruff check` i `ruff format --check` na dwóch plikach aplikacji zmienionych w poprawce (`recipe_ingredient.py` i `process.py`), w wersji z commita `05f0ce042` oraz z gałęzi poprawki. Przyczyną wyniku FAIL są trzy nowe komentarze bez wcięcia (punkt 3d). Naprawa to jedno wywołanie `task py:format`.
+Szczegóły każdego kryterium są poniżej.
+
+### K1: Tolerancja błędów
+
+- **Charakterystyka:** niezawodność, tolerancja błędów (odporność na nieprawidłowe dane)
+- **Miara:** `K1 = A / B`, gdzie A to scenariusze z pustym lub białym wejściem obsłużone bez awarii, a B to wszystkie takie scenariusze. „Bez awarii” oznacza odpowiedź 2xx lub 4xx i brak nieobsłużonego wyjątku.
+- **Próg:** 100%
+
+| Parser | Przed | Po |
+|---|---|---|
+| `brute` | 0/5 | 5/5 |
+| `nlp` | 0/4 | 2/4 |
+| **Razem** | **0/9 (0%)** | **7/9 (78%)** |
+
+**Status: FAIL.** Próg został osiągnięty tylko dla parsera `brute`.
+
+Scenariusze:
+- **`brute` (5):** przypadki z `test_br01_fix.py` (wyniki w punkcie 1c):
+  - `parse_amount("")`,
+  - `POST /api/parser/ingredient` z `""`, `"   "` i `"\t\n"`,
+  - `POST /api/parser/ingredients` z listą `["2 cups flour", "", "   ", "1 tsp salt"]`.
+- **`nlp` (4):** test pomiarowy z załącznika:
+  - `POST /api/parser/ingredient` z `""` i `"   "`,
+  - `POST /api/parser/ingredients` z `["2 cups flour", ""]` i `["2 cups flour", "   "]`.
+- **`openai`: pominięty.** W środowisku testowym nie ma klucza API, więc parser zwraca 500 nawet dla `"2 cups flour"`. Pomiar nie odróżniłby błędu pustych danych od braku konfiguracji.
+
+### K2: Brak utraty danych
+
+- **Charakterystyka:** przydatność funkcjonalna, poprawność funkcjonalna
+- **Miara:** `K2 = A / B`, gdzie A to poprawne składniki rozpoznane z list zawierających puste linie, a B to wszystkie poprawne składniki w tych listach.
+- **Próg:** 100%
+
+| Parser | Przed | Po |
+|---|---|---|
+| `brute` | 0/2 | 2/2 |
+| `nlp` | 0/2 | 0/2 |
+| **Razem** | **0/4 (0%)** | **2/4 (50%)** |
+
+**Status: FAIL.** Próg został osiągnięty tylko dla parsera `brute`.
+
+Sposób pomiaru:
+- Użyto tych samych list co w K1. Lista dla `brute` zawiera 2 poprawne składniki (mąka, sól), a każda z dwóch list dla `nlp` po 1 (mąka).
+- Składnik liczy się jako rozpoznany, gdy odpowiedź ma kod 200 i poprawną nazwę produktu. Dla `brute` sprawdzana jest też ilość: flour = 2.0, salt = 1.0.
+- Przed poprawką wszystkie te żądania kończyły się kodem 500, więc żaden składnik nie wracał do użytkownika.
+
+### K3: Brak regresji
+
+- **Charakterystyka:** utrzymywalność, modyfikowalność (zmiana bez wprowadzania nowych defektów)
+- **Miara:** `K3 = N`, czyli liczba testów, które przechodziły przed zmianą, a nie przechodzą po niej.
+- **Próg:** 0
+
+| Źródło testów | Przechodziło przed | Przechodzi po |
+|---|---|---|
+| Szerszy zestaw Mealie (punkt 3c), w tym 46 testów parsera `brute` | 202 | 202 |
+| `test_basia.py` (`B-06..B-15`) | 10 | 10 |
+| `test_integracja_automatyczna.py` (`1a-krok1`, `1a-krok2`, `1b-krok1`, `2a`, `2b`) | 5 | 5 |
+| **Razem** | **217** | **217 (N = 0)** |
+
+**Status: PASS.** Po poprawce zaczęły dodatkowo przechodzić `B-05`, `1b-krok2` i 5 nowych testów z `test_br01_fix.py`.
+
+### K4: Zgodność ze standardem kodu
+
+- **Charakterystyka:** utrzymywalność, zgodność ze standardem kodowania projektu (Ruff)
+- **Miara:** `K4 = N`, czyli liczba plików aplikacji zmienionych w poprawce, które naruszają `ruff check` lub `ruff format --check`.
+- **Próg:** 0
+
+| Plik | `ruff check` przed / po | `ruff format --check` przed / po |
+|---|---|---|
+| `mealie/schema/recipe/recipe_ingredient.py` | OK / OK | OK / **błąd** |
+| `mealie/services/parser_services/brute/process.py` | OK / OK | OK / **błąd** |
+| **Plików z naruszeniem** | **0 / 0** | **0 / 2** |
+
+**Status: FAIL.** Przyczyną są trzy nowe komentarze bez wcięcia (punkt 3d). Naprawa to jedno wywołanie `task py:format`.
 
 ### Wynik
 
@@ -196,7 +258,7 @@ Kryteria odnoszą się do charakterystyk jakości z modelu **ISO/IEC 25010**. Ka
 | Zakres poprawki (parser `brute`) | **3/4**: K1, K2 i K3; K4 nie (formatowanie) |
 | Cała funkcja parsowania składników przez API (`brute` i `nlp`) | **1/4**: K3 |
 
-Jakość wyraźnie się poprawiła (K1: z 0% na 78%, K2: z 0% na 50%, bez regresji). Dla całej funkcji progi nie zostały jednak osiągnięte, bo domyślny parser `nlp` nadal nie obsługuje pustych linii w liście składników.
+Jakość wyraźnie się poprawiła: K1 wzrosło z 0% do 78%, K2 z 0% do 50%, bez regresji. Dla całej funkcji progi nie zostały jednak osiągnięte, bo domyślny parser `nlp` nadal nie obsługuje pustych linii w liście składników.
 
 ---
 
