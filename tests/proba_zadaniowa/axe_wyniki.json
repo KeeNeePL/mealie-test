@@ -1,0 +1,1412 @@
+{
+  "0_logowanie": [
+    {
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "help": "ARIA tooltip nodes must have an accessible name",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 2,
+      "targets": [
+        [
+          "#v-tooltip-v-0-15"
+        ],
+        [
+          "#v-tooltip-v-0-17"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+    },
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "help": "Buttons must have discernible text",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 2,
+      "targets": [
+        [
+          "button[aria-describedby=\"v-tooltip-v-0-15\"]"
+        ],
+        [
+          "button[aria-describedby=\"v-tooltip-v-0-17\"]"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  "
+    },
+    {
+      "id": "html-has-lang",
+      "impact": "serious",
+      "help": "<html> element must have a lang attribute",
+      "tags": [
+        "wcag2a",
+        "wcag311"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "html"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+    },
+    {
+      "id": "page-has-heading-one",
+      "impact": "moderate",
+      "help": "Page should contain a level-one heading",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "html"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  Page must have a level-one heading"
+    }
+  ],
+  "1_wyszukiwanie": [
+    {
+      "id": "aria-required-children",
+      "impact": "critical",
+      "help": "Certain ARIA roles must contain particular children",
+      "tags": [
+        "wcag2a",
+        "wcag131"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".v-navigation-drawer__content > .v-list.v-list--nav.bg-transparent"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element has children which are not allowed: [role=link]"
+    },
+    {
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "help": "ARIA tooltip nodes must have an accessible name",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 2,
+      "targets": [
+        [
+          "#v-tooltip-v-0-8"
+        ],
+        [
+          "#v-tooltip-v-0-37"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+    },
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "help": "Buttons must have discernible text",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 6,
+      "targets": [
+        [
+          ".v-toolbar__content > .v-btn--icon.v-btn--size-default.v-btn--variant-text"
+        ],
+        [
+          ".text-white"
+        ],
+        [
+          "button[aria-controls=\"v-menu-v-0-28\"]"
+        ],
+        [
+          "button[aria-controls=\"v-menu-v-0-31\"]"
+        ],
+        [
+          "button[aria-describedby=\"v-tooltip-v-0-37\"]"
+        ],
+        [
+          "button[aria-controls=\"v-menu-v-0-39\"]"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  "
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "tags": [
+        "wcag2aa",
+        "wcag143"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".v-toolbar-title__placeholder"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.76 (foreground color: #ffffff, background color: #e58325, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+    },
+    {
+      "id": "html-has-lang",
+      "impact": "serious",
+      "help": "<html> element must have a lang attribute",
+      "tags": [
+        "wcag2a",
+        "wcag311"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "html"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+    },
+    {
+      "id": "image-alt",
+      "impact": "critical",
+      "help": "Images must have alternative text",
+      "tags": [
+        "wcag2a",
+        "wcag111"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "div[data-v-8f64780a=\"\"] > img"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics "
+    },
+    {
+      "id": "label-title-only",
+      "impact": "serious",
+      "help": "Form elements should have a visible label",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "#input-v-0-4"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  Only title used to generate label for form element"
+    },
+    {
+      "id": "link-name",
+      "impact": "serious",
+      "help": "Links must have discernible text",
+      "tags": [
+        "wcag2a",
+        "wcag244",
+        "wcag412"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".router-link-active"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do no"
+    },
+    {
+      "id": "page-has-heading-one",
+      "impact": "moderate",
+      "help": "Page should contain a level-one heading",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "html"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  Page must have a level-one heading"
+    }
+  ],
+  "2_przepis": [
+    {
+      "id": "aria-allowed-attr",
+      "impact": "critical",
+      "help": "Elements must only use supported ARIA attributes",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 2,
+      "targets": [
+        [
+          "div[aria-controls=\"v-menu-v-0-29\"]"
+        ],
+        [
+          "div[aria-controls=\"v-menu-v-0-31\"]"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"false\""
+    },
+    {
+      "id": "aria-required-children",
+      "impact": "critical",
+      "help": "Certain ARIA roles must contain particular children",
+      "tags": [
+        "wcag2a",
+        "wcag131"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".v-navigation-drawer__content > .v-list.v-list--nav.bg-transparent"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element has children which are not allowed: [role=link]"
+    },
+    {
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "help": "ARIA tooltip nodes must have an accessible name",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 21,
+      "targets": [
+        [
+          "#v-tooltip-v-0-8"
+        ],
+        [
+          "#v-tooltip-v-0-21"
+        ],
+        [
+          "#v-tooltip-v-0-23"
+        ],
+        [
+          "#v-tooltip-v-0-25"
+        ],
+        [
+          "#v-tooltip-v-0-30"
+        ],
+        [
+          "#v-tooltip-v-0-32"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+    },
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "help": "Buttons must have discernible text",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 9,
+      "targets": [
+        [
+          ".v-toolbar__content > .v-btn--variant-text.v-btn--icon.v-btn--size-default"
+        ],
+        [
+          ".text-white.v-btn--variant-text[data-v-26f77437=\"\"]"
+        ],
+        [
+          "button[aria-describedby=\"v-tooltip-v-0-21\"]"
+        ],
+        [
+          "button[aria-describedby=\"v-tooltip-v-0-23\"]"
+        ],
+        [
+          "button[aria-describedby=\"v-tooltip-v-0-25\"]"
+        ],
+        [
+          "button[aria-controls=\"v-menu-v-0-27\"]"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  "
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "tags": [
+        "wcag2aa",
+        "wcag143"
+      ],
+      "count": 3,
+      "targets": [
+        [
+          ".v-toolbar-title[data-v-26f77437=\"\"] > .v-toolbar-title__placeholder"
+        ],
+        [
+          ".v-col--cols-md-8 > section > div[data-v-f80390e4=\"\"]:nth-child(3) > .list-group-item[data-v-f80390e4=\"\"]:nth-child(2) > .mt-6.pa-3.v-sheet > .section-title-text.v-toolbar-title[data-v-f80390e4=\"\"] > .v-toolbar-title__placeholder"
+        ],
+        [
+          ".v-col--cols-md-8 > section > div[data-v-f80390e4=\"\"]:nth-child(3) > .list-group-item[data-v-f80390e4=\"\"]:nth-child(5) > .mt-6.pa-3.v-sheet > .section-title-text.v-toolbar-title[data-v-f80390e4=\"\"] > .v-toolbar-title__placeholder"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.76 (foreground color: #ffffff, background color: #e58325, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+    },
+    {
+      "id": "html-has-lang",
+      "impact": "serious",
+      "help": "<html> element must have a lang attribute",
+      "tags": [
+        "wcag2a",
+        "wcag311"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "html"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+    },
+    {
+      "id": "image-alt",
+      "impact": "critical",
+      "help": "Images must have alternative text",
+      "tags": [
+        "wcag2a",
+        "wcag111"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".my-auto > .v-img__img.v-img__img--cover"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics "
+    },
+    {
+      "id": "label-title-only",
+      "impact": "serious",
+      "help": "Form elements should have a visible label",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "#input-v-0-4"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  Only title used to generate label for form element"
+    },
+    {
+      "id": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 12,
+      "targets": [
+        [
+          "#checkbox-v-0-39"
+        ],
+        [
+          "#checkbox-v-0-42"
+        ],
+        [
+          "#checkbox-v-0-45"
+        ],
+        [
+          "#checkbox-v-0-48"
+        ],
+        [
+          "#checkbox-v-0-51"
+        ],
+        [
+          "#checkbox-v-0-54"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Elem"
+    },
+    {
+      "id": "link-name",
+      "impact": "serious",
+      "help": "Links must have discernible text",
+      "tags": [
+        "wcag2a",
+        "wcag244",
+        "wcag412"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "a[href$=\"home\"][data-v-26f77437=\"\"]"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do no"
+    },
+    {
+      "id": "page-has-heading-one",
+      "impact": "moderate",
+      "help": "Page should contain a level-one heading",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "html"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  Page must have a level-one heading"
+    }
+  ],
+  "3_menu": [
+    {
+      "id": "aria-allowed-attr",
+      "impact": "critical",
+      "help": "Elements must only use supported ARIA attributes",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 2,
+      "targets": [
+        [
+          "div[aria-controls=\"v-menu-v-0-29\"]"
+        ],
+        [
+          "div[aria-controls=\"v-menu-v-0-31\"]"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"false\""
+    },
+    {
+      "id": "aria-required-children",
+      "impact": "critical",
+      "help": "Certain ARIA roles must contain particular children",
+      "tags": [
+        "wcag2a",
+        "wcag131"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".v-navigation-drawer__content > .v-list--nav.bg-transparent.v-list--density-comfortable"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element has children which are not allowed: [role=link]"
+    },
+    {
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "help": "ARIA tooltip nodes must have an accessible name",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 21,
+      "targets": [
+        [
+          "#v-tooltip-v-0-8"
+        ],
+        [
+          "#v-tooltip-v-0-21"
+        ],
+        [
+          "#v-tooltip-v-0-23"
+        ],
+        [
+          "#v-tooltip-v-0-25"
+        ],
+        [
+          "#v-tooltip-v-0-30"
+        ],
+        [
+          "#v-tooltip-v-0-32"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+    },
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "help": "Buttons must have discernible text",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 8,
+      "targets": [
+        [
+          ".v-toolbar__content > .v-btn--variant-text.v-btn--icon.v-btn--size-default"
+        ],
+        [
+          ".text-white.v-btn--variant-text[data-v-26f77437=\"\"]"
+        ],
+        [
+          "button[aria-describedby=\"v-tooltip-v-0-21\"]"
+        ],
+        [
+          "button[aria-describedby=\"v-tooltip-v-0-23\"]"
+        ],
+        [
+          "button[aria-describedby=\"v-tooltip-v-0-25\"]"
+        ],
+        [
+          "button[aria-describedby=\"v-tooltip-v-0-33\"]"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  "
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "tags": [
+        "wcag2aa",
+        "wcag143"
+      ],
+      "count": 3,
+      "targets": [
+        [
+          ".v-toolbar-title[data-v-26f77437=\"\"] > .v-toolbar-title__placeholder"
+        ],
+        [
+          ".v-col--cols-md-8 > section > div[data-v-f80390e4=\"\"]:nth-child(3) > .list-group-item[data-v-f80390e4=\"\"]:nth-child(2) > .mt-6.pa-3.v-sheet > .section-title-text.v-toolbar-title[data-v-f80390e4=\"\"] > .v-toolbar-title__placeholder"
+        ],
+        [
+          ".v-col--cols-md-8 > section > div[data-v-f80390e4=\"\"]:nth-child(3) > .list-group-item[data-v-f80390e4=\"\"]:nth-child(5) > .mt-6.pa-3.v-sheet > .section-title-text.v-toolbar-title[data-v-f80390e4=\"\"] > .v-toolbar-title__placeholder"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.76 (foreground color: #ffffff, background color: #e58325, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+    },
+    {
+      "id": "html-has-lang",
+      "impact": "serious",
+      "help": "<html> element must have a lang attribute",
+      "tags": [
+        "wcag2a",
+        "wcag311"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "html"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+    },
+    {
+      "id": "image-alt",
+      "impact": "critical",
+      "help": "Images must have alternative text",
+      "tags": [
+        "wcag2a",
+        "wcag111"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".my-auto > .v-img__img.v-img__img--cover"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics "
+    },
+    {
+      "id": "label-title-only",
+      "impact": "serious",
+      "help": "Form elements should have a visible label",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "#input-v-0-4"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  Only title used to generate label for form element"
+    },
+    {
+      "id": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 12,
+      "targets": [
+        [
+          "#checkbox-v-0-39"
+        ],
+        [
+          "#checkbox-v-0-42"
+        ],
+        [
+          "#checkbox-v-0-45"
+        ],
+        [
+          "#checkbox-v-0-48"
+        ],
+        [
+          "#checkbox-v-0-51"
+        ],
+        [
+          "#checkbox-v-0-54"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Elem"
+    },
+    {
+      "id": "link-name",
+      "impact": "serious",
+      "help": "Links must have discernible text",
+      "tags": [
+        "wcag2a",
+        "wcag244",
+        "wcag412"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "a[href$=\"home\"][data-v-26f77437=\"\"]"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do no"
+    },
+    {
+      "id": "page-has-heading-one",
+      "impact": "moderate",
+      "help": "Page should contain a level-one heading",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "html"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  Page must have a level-one heading"
+    },
+    {
+      "id": "region",
+      "impact": "moderate",
+      "help": "All page content should be contained by landmarks",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 8,
+      "targets": [
+        [
+          ".v-list-item--one-line.v-list-item--density-compact[role=\"listitem\"]:nth-child(1) > .v-list-item__content[data-no-activator=\"\"]"
+        ],
+        [
+          ".v-list-item--one-line.v-list-item--density-compact[role=\"listitem\"]:nth-child(2) > .v-list-item__content[data-no-activator=\"\"]"
+        ],
+        [
+          ".v-list-item--one-line.v-list-item--density-compact[role=\"listitem\"]:nth-child(3) > .v-list-item__content[data-no-activator=\"\"]"
+        ],
+        [
+          ".v-list-item--one-line.v-list-item--density-compact[role=\"listitem\"]:nth-child(4) > .v-list-item__content[data-no-activator=\"\"]"
+        ],
+        [
+          ".v-list-item--one-line.v-list-item--density-compact[role=\"listitem\"]:nth-child(5) > .v-list-item__content[data-no-activator=\"\"]"
+        ],
+        [
+          ".v-list-item--one-line.v-list-item--density-compact[role=\"listitem\"]:nth-child(6) > .v-list-item__content[data-no-activator=\"\"]"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    }
+  ],
+  "4_wybor_listy": [
+    {
+      "id": "aria-allowed-attr",
+      "impact": "critical",
+      "help": "Elements must only use supported ARIA attributes",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 2,
+      "targets": [
+        [
+          "div[aria-controls=\"v-menu-v-0-29\"]"
+        ],
+        [
+          "div[aria-controls=\"v-menu-v-0-31\"]"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"false\""
+    },
+    {
+      "id": "aria-dialog-name",
+      "impact": "serious",
+      "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".v-overlay--active"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+    },
+    {
+      "id": "aria-required-children",
+      "impact": "critical",
+      "help": "Certain ARIA roles must contain particular children",
+      "tags": [
+        "wcag2a",
+        "wcag131"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".v-navigation-drawer__content > .v-list--nav.bg-transparent.v-list--density-comfortable"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element has children which are not allowed: [role=link]"
+    },
+    {
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "help": "ARIA tooltip nodes must have an accessible name",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 21,
+      "targets": [
+        [
+          "#v-tooltip-v-0-8"
+        ],
+        [
+          "#v-tooltip-v-0-21"
+        ],
+        [
+          "#v-tooltip-v-0-23"
+        ],
+        [
+          "#v-tooltip-v-0-25"
+        ],
+        [
+          "#v-tooltip-v-0-30"
+        ],
+        [
+          "#v-tooltip-v-0-32"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+    },
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "help": "Buttons must have discernible text",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 9,
+      "targets": [
+        [
+          ".v-toolbar__content > .v-btn--variant-text.v-btn--icon.v-btn--size-default"
+        ],
+        [
+          ".text-white.v-btn--variant-text[data-v-26f77437=\"\"]"
+        ],
+        [
+          "button[aria-describedby=\"v-tooltip-v-0-21\"]"
+        ],
+        [
+          "button[aria-describedby=\"v-tooltip-v-0-23\"]"
+        ],
+        [
+          "button[aria-describedby=\"v-tooltip-v-0-25\"]"
+        ],
+        [
+          "button[aria-controls=\"v-menu-v-0-27\"]"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  "
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "tags": [
+        "wcag2aa",
+        "wcag143"
+      ],
+      "count": 3,
+      "targets": [
+        [
+          ".v-toolbar-title[data-v-26f77437=\"\"] > .v-toolbar-title__placeholder"
+        ],
+        [
+          ".v-col--cols-md-8 > section > div[data-v-f80390e4=\"\"]:nth-child(3) > .list-group-item[data-v-f80390e4=\"\"]:nth-child(2) > .mt-6.pa-3.v-sheet > .section-title-text.v-toolbar-title[data-v-f80390e4=\"\"] > .v-toolbar-title__placeholder"
+        ],
+        [
+          ".headline.v-toolbar-title[data-v-419da246=\"\"] > .v-toolbar-title__placeholder"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.76 (foreground color: #ffffff, background color: #e58325, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+    },
+    {
+      "id": "html-has-lang",
+      "impact": "serious",
+      "help": "<html> element must have a lang attribute",
+      "tags": [
+        "wcag2a",
+        "wcag311"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "html"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+    },
+    {
+      "id": "image-alt",
+      "impact": "critical",
+      "help": "Images must have alternative text",
+      "tags": [
+        "wcag2a",
+        "wcag111"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".my-auto.v-img.v-responsive > .v-img__img.v-img__img--cover"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics "
+    },
+    {
+      "id": "label-title-only",
+      "impact": "serious",
+      "help": "Form elements should have a visible label",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "#input-v-0-4"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  Only title used to generate label for form element"
+    },
+    {
+      "id": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 12,
+      "targets": [
+        [
+          "#checkbox-v-0-39"
+        ],
+        [
+          "#checkbox-v-0-42"
+        ],
+        [
+          "#checkbox-v-0-45"
+        ],
+        [
+          "#checkbox-v-0-48"
+        ],
+        [
+          "#checkbox-v-0-51"
+        ],
+        [
+          "#checkbox-v-0-54"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Elem"
+    },
+    {
+      "id": "landmark-no-duplicate-banner",
+      "impact": "moderate",
+      "help": "Document should not have more than one banner landmark",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".v-app-bar"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Document has more than one banner landmark"
+    },
+    {
+      "id": "landmark-unique",
+      "impact": "moderate",
+      "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".v-app-bar"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    },
+    {
+      "id": "link-name",
+      "impact": "serious",
+      "help": "Links must have discernible text",
+      "tags": [
+        "wcag2a",
+        "wcag244",
+        "wcag412"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "a[href$=\"home\"][data-v-26f77437=\"\"]"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do no"
+    }
+  ],
+  "5_skladniki": [
+    {
+      "id": "aria-allowed-attr",
+      "impact": "critical",
+      "help": "Elements must only use supported ARIA attributes",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 2,
+      "targets": [
+        [
+          "div[aria-controls=\"v-menu-v-0-29\"]"
+        ],
+        [
+          "div[aria-controls=\"v-menu-v-0-31\"]"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"false\""
+    },
+    {
+      "id": "aria-dialog-name",
+      "impact": "serious",
+      "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".v-overlay--active"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+    },
+    {
+      "id": "aria-required-children",
+      "impact": "critical",
+      "help": "Certain ARIA roles must contain particular children",
+      "tags": [
+        "wcag2a",
+        "wcag131"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".v-navigation-drawer__content > .v-list--nav.bg-transparent.v-list--density-comfortable"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element has children which are not allowed: [role=link]"
+    },
+    {
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "help": "ARIA tooltip nodes must have an accessible name",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 23,
+      "targets": [
+        [
+          "#v-tooltip-v-0-8"
+        ],
+        [
+          "#v-tooltip-v-0-21"
+        ],
+        [
+          "#v-tooltip-v-0-23"
+        ],
+        [
+          "#v-tooltip-v-0-25"
+        ],
+        [
+          "#v-tooltip-v-0-30"
+        ],
+        [
+          "#v-tooltip-v-0-32"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+    },
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "help": "Buttons must have discernible text",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 11,
+      "targets": [
+        [
+          ".v-toolbar__content > .v-btn--variant-text.v-btn--icon.v-btn--size-default"
+        ],
+        [
+          ".text-white.v-btn--variant-text[data-v-26f77437=\"\"]"
+        ],
+        [
+          "button[aria-describedby=\"v-tooltip-v-0-21\"]"
+        ],
+        [
+          "button[aria-describedby=\"v-tooltip-v-0-23\"]"
+        ],
+        [
+          "button[aria-describedby=\"v-tooltip-v-0-25\"]"
+        ],
+        [
+          "button[aria-controls=\"v-menu-v-0-27\"]"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  "
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "tags": [
+        "wcag2aa",
+        "wcag143"
+      ],
+      "count": 3,
+      "targets": [
+        [
+          ".v-toolbar-title[data-v-26f77437=\"\"] > .v-toolbar-title__placeholder"
+        ],
+        [
+          ".v-col--cols-md-8 > section > div[data-v-f80390e4=\"\"]:nth-child(3) > .list-group-item[data-v-f80390e4=\"\"]:nth-child(2) > .mt-6.pa-3.v-sheet > .section-title-text.v-toolbar-title[data-v-f80390e4=\"\"] > .v-toolbar-title__placeholder"
+        ],
+        [
+          ".headline.v-toolbar-title[data-v-419da246=\"\"] > .v-toolbar-title__placeholder"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.76 (foreground color: #ffffff, background color: #e58325, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+    },
+    {
+      "id": "html-has-lang",
+      "impact": "serious",
+      "help": "<html> element must have a lang attribute",
+      "tags": [
+        "wcag2a",
+        "wcag311"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "html"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+    },
+    {
+      "id": "image-alt",
+      "impact": "critical",
+      "help": "Images must have alternative text",
+      "tags": [
+        "wcag2a",
+        "wcag111"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".v-img.v-responsive.d-print-none > .v-img__img.v-img__img--cover"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics "
+    },
+    {
+      "id": "label-title-only",
+      "impact": "serious",
+      "help": "Form elements should have a visible label",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "#input-v-0-4"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  Only title used to generate label for form element"
+    },
+    {
+      "id": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 24,
+      "targets": [
+        [
+          "#checkbox-v-0-39"
+        ],
+        [
+          "#checkbox-v-0-42"
+        ],
+        [
+          "#checkbox-v-0-45"
+        ],
+        [
+          "#checkbox-v-0-48"
+        ],
+        [
+          "#checkbox-v-0-51"
+        ],
+        [
+          "#checkbox-v-0-54"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Elem"
+    },
+    {
+      "id": "landmark-no-duplicate-banner",
+      "impact": "moderate",
+      "help": "Document should not have more than one banner landmark",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".v-app-bar"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Document has more than one banner landmark"
+    },
+    {
+      "id": "landmark-unique",
+      "impact": "moderate",
+      "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".v-app-bar"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    },
+    {
+      "id": "link-name",
+      "impact": "serious",
+      "help": "Links must have discernible text",
+      "tags": [
+        "wcag2a",
+        "wcag244",
+        "wcag412"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "a[href$=\"home\"][data-v-26f77437=\"\"]"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do no"
+    }
+  ],
+  "6_lista_zakupow": [
+    {
+      "id": "aria-required-children",
+      "impact": "critical",
+      "help": "Certain ARIA roles must contain particular children",
+      "tags": [
+        "wcag2a",
+        "wcag131"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".v-navigation-drawer__content > .v-list.v-list--nav.bg-transparent"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element has children which are not allowed: [role=link]"
+    },
+    {
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "help": "ARIA tooltip nodes must have an accessible name",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 2,
+      "targets": [
+        [
+          "#v-tooltip-v-0-8"
+        ],
+        [
+          "#v-tooltip-v-0-18"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+    },
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "help": "Buttons must have discernible text",
+      "tags": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "count": 5,
+      "targets": [
+        [
+          ".v-toolbar__content > .v-btn--variant-text.v-btn--icon"
+        ],
+        [
+          ".text-white"
+        ],
+        [
+          "button[aria-controls=\"v-menu-v-0-16\"]"
+        ],
+        [
+          "button[aria-describedby=\"v-tooltip-v-0-18\"]"
+        ],
+        [
+          "button[aria-controls=\"v-menu-v-0-20\"]"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  "
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "tags": [
+        "wcag2aa",
+        "wcag143"
+      ],
+      "count": 2,
+      "targets": [
+        [
+          ".v-toolbar-title__placeholder"
+        ],
+        [
+          "#input-v-0-24-label"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.76 (foreground color: #ffffff, background color: #e58325, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+    },
+    {
+      "id": "empty-heading",
+      "impact": "minor",
+      "help": "Headings should not be empty",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          ".align-center > h2"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+    },
+    {
+      "id": "html-has-lang",
+      "impact": "serious",
+      "help": "<html> element must have a lang attribute",
+      "tags": [
+        "wcag2a",
+        "wcag311"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "html"
+        ]
+      ],
+      "summary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+    },
+    {
+      "id": "label-title-only",
+      "impact": "serious",
+      "help": "Form elements should have a visible label",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "#input-v-0-4"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  Only title used to generate label for form element"
+    },
+    {
+      "id": "link-name",
+      "impact": "serious",
+      "help": "Links must have discernible text",
+      "tags": [
+        "wcag2a",
+        "wcag244",
+        "wcag412"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "a[href$=\"home\"][data-v-26f77437=\"\"]"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do no"
+    },
+    {
+      "id": "page-has-heading-one",
+      "impact": "moderate",
+      "help": "Page should contain a level-one heading",
+      "tags": [
+        "best-practice"
+      ],
+      "count": 1,
+      "targets": [
+        [
+          "html"
+        ]
+      ],
+      "summary": "Fix all of the following:\n  Page must have a level-one heading"
+    }
+  ]
+}
