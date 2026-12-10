@@ -17,11 +17,7 @@ Dla poprawnych danych test porównuje zwróconą polską nazwę liczby
 z oczekiwanym napisem. Dla wartości spoza zakresu sprawdza, czy funkcja
 zgłasza wyjątek `ValueError`.
 
-## Poprawki testów i pokrycie kodu
-
-### Poprawki
-
-Plik z testami zawierał pustą zaślepkę `convert_to_polish_name` (`pass`, zwraca `None`), więc testy nie sprawdzały prawdziwej funkcji. Implementację przeniesiono z `tests/black_box/number_converted.py` do `tests/zadanie1/number_converted.py` i zaimportowano ją w `number_converter_tester.py` zamiast zaślepki. Nowych testów nie dopisano.
+## Pokrycie kodu
 
 **Uruchomienie:**
 
