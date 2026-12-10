@@ -10,9 +10,11 @@ uc = UnitConverter()
 @pytest.mark.parametrize(
     "ing_str, expected",
     [
-        pytest.param("2 cups flour", (2.0, "cups", "flour"), id="B-01"),
-        pytest.param("1/2 cup sugar", (0.5, "cup", "sugar"), id="B-02"),
-        pytest.param("1.5 kg potatoes", (1.5, "kg", "potatoes"), id="B-03"),
+        # parse_amount dostaje pojedynczy token (parse() robi split() i podaje tokens[0]),
+        # więc wejściem jest token z ilością i ewentualnie doklejoną jednostką
+        pytest.param("200g", (200.0, "g", ""), id="B-01"),
+        pytest.param("1/2cup", (0.5, "cup", ""), id="B-02"),
+        pytest.param("1.5kg", (1.5, "kg", ""), id="B-03"),
         pytest.param("salt", (0.0, "", "salt"), id="B-04"),
         pytest.param("", (0.0, "", ""), id="B-05"),
     ],

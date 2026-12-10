@@ -34,9 +34,9 @@ Mealie zamienia tekst składnika (np. „2 1/2 cup flour”) na ilość, jednost
 
 | ID | Funkcja | Opis przypadku | Wejście | Oczekiwane wyjście | Typ | Wynik |
 |---|---|---|---|---|---|---|
-| B-01 | `parse_amount` | liczba całkowita + jednostka | `"2 cups flour"` | `(2.0, "cups", "flour")` | poprawne | FAIL — ilość OK, ale zwraca `unit="cups flour"`, `note=""` (jednostka nie oddzielona od reszty) |
-| B-02 | `parse_amount` | ułamek | `"1/2 cup sugar"` | `(0.5, "cup", "sugar")` | poprawne | FAIL — ilość OK, `unit="cup sugar"`, `note=""` |
-| B-03 | `parse_amount` | liczba dziesiętna | `"1.5 kg potatoes"` | `(1.5, "kg", "potatoes")` | poprawne | FAIL — ilość OK, `unit="kg potatoes"`, `note=""` |
+| B-01 | `parse_amount` | liczba całkowita + jednostka | `"200g"` | `(200.0, "g", "")` | poprawne | PASS |
+| B-02 | `parse_amount` | ułamek + jednostka | `"1/2cup"` | `(0.5, "cup", "")` | poprawne | PASS |
+| B-03 | `parse_amount` | liczba dziesiętna + jednostka | `"1.5kg"` | `(1.5, "kg", "")` | poprawne | PASS |
 | B-04 | `parse_amount` | tekst bez ilości | `"salt"` | `(0.0, "", "salt")` | brzegowe | FAIL — rzuca `ValueError` |
 | B-05 | `parse_amount` | pusty string | `""` | `(0.0, "", "")` | brzegowe | FAIL — rzuca `IndexError` |
 | B-06 | `can_convert` | objętość → objętość | `"cup", "milliliter"` | `True` | poprawne | PASS |
@@ -50,11 +50,13 @@ Mealie zamienia tekst składnika (np. „2 1/2 cup flour”) na ilość, jednost
 | B-14 | `convert` | jednostki nieprzeliczalne | `1, "gram", "liter"` | `DimensionalityError` | niepoprawne | PASS |
 | B-15 | `convert` | nieznana jednostka | `1, "foo", "gram"` | `UnitNotFound` | niepoprawne | PASS |
 
-**Podsumowanie:** 15 przypadków, 10 PASS, 5 FAIL. Wszystkie błędy dotyczą `parse_amount`: nie oddziela jednostki od nazwy produktu i nie obsługuje tekstu bez ilości ani pustego stringa (rzuca wyjątki zamiast zwrócić ilość 0).
+**Podsumowanie:** 15 przypadków, 13 PASS, 2 FAIL. Oba dotyczą `parse_amount`, które nie obsługuje tekstu bez ilości ani pustego stringa (rzuca wyjątki zamiast zwrócić ilość 0).
+
+**Korekta B-01…B-03:** w pierwszej wersji wejściem była cała linia składnika (np. `"2 cups flour"`) i oczekiwano `(2.0, "cups", "flour")`. Testy failowały, bo `parse_amount` zwracało `unit="cups flour"`, `note=""`. To nie był błąd w kodzie, tylko złe założenie o kontrakcie funkcji. `parse_amount` jest pomocnicza i wywołuje ją `parse()` po `ing_str.split()`, dla pierwszego tokenu (`tokens[0]`). Oddziela więc ilość od doklejonej jednostki w jednym tokenie (np. `"200g"`), a wszystko po liczbie zwraca jako `unit`. Rozdzieleniem jednostki i produktu z kolejnych tokenów zajmuje się `parse()`. Trzeci element krotki to `note` (uzupełniany tylko dla zakresów i nawiasów, np. `"2-3"`), a nie nazwa produktu. Przypadki zmieniono na pojedyncze tokeny.
 
 # Pokrycie kodu (coverage.py)
 
-**Poprawki testów:** nie były potrzebne, wszystkie 15 testów się uruchamia (5 FAIL to wykryte błędy, nie błędy testów). Nie dopisano nowych testów.
+**Poprawki testów:** poprawiono wejścia B-01…B-03 (patrz *Korekta* wyżej). Ścieżka wykonania się nie zmieniła: po liczbie jest znak, który nie jest ułamkiem, więc wykonuje się gałąź `except ValueError`. Pokrycie jest więc takie samo. Wszystkie 15 testów się uruchamia (2 FAIL to wykryte błędy, nie błędy testów). Nie dopisano nowych testów.
 
 **Uruchomienie** (pokrycie dla każdego przypadku osobno przez `--cov-context=test` z `pytest-cov`):
 
@@ -79,7 +81,7 @@ Pokrycie całych plików jest niższe (`process.py` 36%, `unit_utils.py` 62%), b
 
 ### Przypadek z największym pokryciem
 
-**B-01** (`"2 cups flour"`): 19 linii, czyli 68% `parse_amount`. Tyle samo pokrywają B-02 i B-03 (ta sama ścieżka, inna gałąź ułamek / liczba dziesiętna). Najmniej pokrywają B-04, B-05 (9 linii, bo kończą się wyjątkiem) i B-15 (8 linii).
+**B-01** (`"200g"`): 19 linii, czyli 68% `parse_amount`. Tyle samo pokrywają B-02 i B-03 (ta sama ścieżka, inna gałąź ułamek / liczba dziesiętna). Najmniej pokrywają B-04, B-05 (9 linii, bo kończą się wyjątkiem) i B-15 (8 linii).
 
 ### Niewykonane linie i brakujące przypadki
 
@@ -96,6 +98,7 @@ Sprawdzono poza zestawem testów, że te wejścia wykonują wskazane linie.
 ### Wnioski
 
 - Funkcje `can_convert` i `convert` są pokryte w 100%, a wszystkie ich testy przechodzą, więc przeliczanie jednostek jest dobrze sprawdzone.
-- `parse_amount` ma najniższe pokrycie (75%) i wszystkie 5 błędów. Przypadki projektowane czarnoskrzynkowo (z sygnatury) nie trafiły w ułamki unicode i zakresy typu `2-3`, które obsługuje kod.
-- Wysokie pokrycie nie oznacza poprawności: B-01..B-03 wykonują 68% `parse_amount`, a mimo to wykazały błąd w wyniku. Coverage pokazuje, czego nie sprawdzono, a nie że kod działa.
+- `parse_amount` ma najniższe pokrycie (75%) i oba błędy. Przypadki projektowane czarnoskrzynkowo (z sygnatury) nie trafiły w ułamki unicode i zakresy typu `2-3`, które obsługuje kod.
+- Projektowanie testów z samej sygnatury jest podatne na złe odczytanie kontraktu funkcji. Pierwsza wersja B-01…B-03 zakładała, że `parse_amount` dzieli całą linię na ilość, jednostkę i produkt, co dało 3 fałszywe FAIL-e.
+- Wysokie pokrycie nie oznacza poprawności: B-01 wykonuje 68% `parse_amount`, a B-04/B-05 tylko ~32%, mimo że to one wykrywają błędy. Coverage pokazuje, czego nie sprawdzono, a nie że kod działa.
 - Dodanie 5 przypadków z tabeli wyżej dałoby 100% pokrycia linii testowanych funkcji.

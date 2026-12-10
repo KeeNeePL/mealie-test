@@ -1,7 +1,5 @@
 import pytest
-
-def convert_to_polish_name(number:int) -> str:
-    pass
+from number_converted import convert_to_polish_name
 
 @pytest.mark.parametrize("number, expected", [
     (0, "zero"),
