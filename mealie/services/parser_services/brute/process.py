@@ -50,6 +50,9 @@ def parse_amount(ing_str) -> tuple[float, str, str]:
     amount = 0.0
     unit = ""
     note = ""
+# tutaj jest to co dodałem
+    if not ing_str or not ing_str.strip():
+        return amount, unit, note
 
     did_check_frac = False
     end = 0
@@ -140,6 +143,10 @@ def parse(ing_str, parser) -> BruteParsedIngredient:
     ing_str = move_parens_to_end(ing_str)
 
     tokens = ing_str.split()
+
+# jeśli lista słów jest pusta, to kończymy i zwracamy pusty składnik
+    if not tokens:
+        return BruteParsedIngredient(food="", note="", amount=0.0, unit="")
 
     # Early return if the ingrdient is a single token and therefore has no other properties
     if len(tokens) == 1:
